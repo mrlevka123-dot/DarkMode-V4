@@ -11,6 +11,7 @@
 #include <Geode/modify/LevelSearchLayer.hpp>
 #include <Geode/modify/CCNode.hpp>
 #include <Geode/modify/AchievementNotifier.hpp>
+#include <Geode/utils/NodeIDs.hpp>
 #include "TexturePackSelector/TexturePackSelector.hpp"
 #include "TexturePackSelector/TexturePackSelector.cpp"
 #include "extras/utils.hpp"
@@ -200,6 +201,7 @@ class $modify(MenuGameLayer) {
             }
 
             if (auto ground = typeinfo_cast<GJGroundLayer*>(child)) {
+                NodeIDs::provideFor(ground);
                 if (auto ground1 = typeinfo_cast<CCSpriteBatchNode*>(ground->getChildByID("ground-sprites")))
                     updateGroundColorM(ground1, {40, 40, 40});
 
@@ -232,6 +234,7 @@ class $modify(LevelSelectLayer) {
 		for (auto child : this->getChildrenExt<CCNode>()) {
 		
 			if (auto groundLayer = typeinfo_cast<GJGroundLayer*>(child)) {
+                NodeIDs::provideFor(groundLayer);
 
 				
 				auto ground1 = groundLayer->getChildByID("ground-sprites");
@@ -267,6 +270,9 @@ class $modify(DarkModeMenuLayer, MenuLayer) {
 
 	bool init() {
 		if (!MenuLayer::init()) return false;
+
+        // Ensure Geode/NodeIDs has populated the stable menu node IDs before lookup.
+        NodeIDs::provideFor(this);
 
 		if (Mod::get()->getSettingValue<bool>("Disable-Happy-Textures") != true) {
 			if (auto HT = Loader::get()->getLoadedMod("alphalaneous.happy_textures"))
