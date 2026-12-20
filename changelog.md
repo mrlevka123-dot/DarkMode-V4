@@ -1,5 +1,10 @@
 # DarkMode V4 Changelog
 
+## v2.0.5 (2026-12-20)
+- Update Geometry Dash compatibility to 2.2091
+- Require Geode 6.1.0, Node IDs 1.25.1+, and Texture Loader 1.11.0+
+- Ensure Node IDs are provided before looking up ground-layer and menu nodes
+
 ## v2.0.4 (02-03-2026)
 - Fix crash when you go fast to different scenes
 
